@@ -1,0 +1,239 @@
+/* =========================
+   THEME VARIABLES (SAME AS SERVICES)
+========================= */
+
+/* Light Mode */
+body.chakra-ui-light {
+  --text-primary: #1a202c;
+  --text-secondary: #4a5568;
+
+  --bg-primary: #e2eff8;   /* MAIN PAGE BG */
+  --bg-section: #f7fafc;
+
+  --card-bg: #ffffff;
+
+  --accent: #3182ce;
+  --accent-soft: #63b3ed;
+
+  --shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+/* Dark Mode */
+body.chakra-ui-dark {
+  --text-primary: #e2e8f0;
+  --text-secondary: #a0aec0;
+
+  --bg-primary: #1e2749;   /* MAIN PAGE BG */
+  --bg-section: #060e31;
+
+  --card-bg: #2b3355;
+
+  --accent: #20394b;
+  --accent-soft: #0481ce;
+
+  --shadow: 0 12px 35px rgba(0, 0, 0, 0.5);
+}
+
+/* =========================
+   ABOUT PAGE BASE
+========================= */
+
+.about-page {
+  width: 100%;
+  font-family: "Inter", Arial, Helvetica, sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* =========================
+   HERO SECTION
+========================= */
+
+.about-hero {
+  width: 100%;
+  min-height: 380px;
+  background:
+    linear-gradient(
+      rgba(0, 0, 0, 0.55),
+      rgba(0, 0, 0, 0.65)
+    ),
+    url("../../Components/Assets/boatPakage.jpg");
+  background-size: cover;
+  background-position: center;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.about-hero h1 {
+  font-size: 44px;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 12px;
+}
+
+.about-hero p {
+  font-size: 18px;
+  color: #e2e8f0;
+  max-width: 750px;
+  line-height: 1.6;
+}
+
+/* =========================
+   SECTIONS
+========================= */
+
+.about-section {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 80px 20px;
+}
+
+.about-section.light {
+  background-color: var(--bg-section);
+}
+
+.about-section h2 {
+  font-size: 32px;
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 18px;
+  color: var(--text-primary);
+}
+
+.about-section p {
+  font-size: 16px;
+  line-height: 1.8;
+  text-align: center;
+  max-width: 900px;
+  margin: 0 auto 18px auto;
+  color: var(--text-secondary);
+}
+
+/* =========================
+   FEATURE LIST
+========================= */
+
+.about-list {
+  list-style: none;
+  padding: 0;
+  margin-top: 45px;
+
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 22px;
+
+  max-width: 1000px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.about-list li {
+  background-color: var(--card-bg);
+  border-radius: 18px;
+  padding: 22px 24px;
+
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-primary);
+
+  box-shadow: var(--shadow);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.about-list li svg {
+  font-size: 20px;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.about-list li:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+}
+
+/* =========================
+   MAP
+========================= */
+
+.map-container {
+  max-width: 950px;
+  margin: 40px auto 0;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+/* =========================
+   CALL TO ACTION
+========================= */
+
+.about-cta {
+  background: linear-gradient(
+    135deg,
+    var(--accent),
+    var(--accent-soft)
+  );
+  color: #ffffff;
+  text-align: center;
+  padding: 80px 20px;
+}
+
+.about-cta h2 {
+  font-size: 34px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.about-cta p {
+  font-size: 16px;
+  max-width: 720px;
+  margin: 0 auto 28px auto;
+  line-height: 1.7;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 768px) {
+  .about-hero h1 {
+    font-size: 34px;
+  }
+
+  .about-section {
+    padding: 60px 16px;
+  }
+
+  .about-section h2 {
+    font-size: 26px;
+  }
+
+  .about-cta h2 {
+    font-size: 28px;
+  }
+}
+
+@media (max-width: 480px) {
+  .about-hero p {
+    font-size: 15px;
+  }
+
+  .about-section p {
+    font-size: 15px;
+  }
+
+  .about-list {
+    grid-template-columns: 1fr;
+  }
+}

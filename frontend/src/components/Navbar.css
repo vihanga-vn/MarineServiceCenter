@@ -1,0 +1,44 @@
+.nav-cart-count {
+  width: 22px;
+  height: 22px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  border-radius: 50%;
+  font-size: 14px;
+  font-weight: bold;
+  background: red;
+  color: white;
+}
+
+.nav-link {
+  position: relative;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  text-transform: uppercase;
+  font-weight: 500;
+  transition: color 0.3s;
+  cursor: pointer;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0%;
+  height: 2px;
+  background-color: #3182ce; 
+  transition: width 0.3s ease-in-out;
+}
+
+.nav-link:hover {
+  color: #63b3ed;
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}

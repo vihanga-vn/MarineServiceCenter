@@ -1,0 +1,272 @@
+/* =========================
+   THEME VARIABLES
+========================= */
+
+/* Light Mode */
+body.chakra-ui-light {
+  --text-primary: #1a202c;
+  --text-secondary: #4a5568;
+
+  --bg-primary: #e2eff8;
+  --bg-section: #f7fafc;
+
+  --card-bg: #ffffff;
+
+  --accent: #3182ce;
+  --accent-soft: #63b3ed;
+
+  --shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+/* Dark Mode */
+body.chakra-ui-dark {
+  --text-primary: #e2e8f0;
+  --text-secondary: #a0aec0;
+
+  --bg-primary: #1e2749;
+  --bg-section: #252e55;
+
+  --card-bg: #2b3355;
+
+  --accent: #63b3ed;
+  --accent-soft: #90cdf4;
+
+  --shadow: 0 12px 35px rgba(0, 0, 0, 0.5);
+}
+
+/* =========================
+   PAGE BASE
+========================= */
+
+.services-page {
+  width: 100%;
+  padding: 60px 20px;
+  font-family: "Inter", Arial, Helvetica, sans-serif;
+
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* =========================
+   🔥 SERVICES PAGE MODE-AWARE OVERRIDES
+========================= */
+
+/* Light Mode – Services Page */
+body.chakra-ui-light .services-page {
+  background-color: #e2eff8;
+}
+
+/* Dark Mode – Services Page */
+body.chakra-ui-dark .services-page {
+  background-color: #0c1431;
+}
+
+/* =========================
+   Headings
+========================= */
+
+.services-page h1 {
+  font-size: 32px;
+  margin-bottom: 24px;
+  text-align: center;
+  color: var(--text-primary);
+}
+
+/* =========================
+   Layout
+========================= */
+
+.services-container {
+  max-width: 1400px;
+  margin: 0 auto 60px auto;
+  display: flex;
+  gap: 50px;
+  align-items: flex-start;
+}
+
+/* =========================
+   Video Section
+========================= */
+
+.services-video {
+  flex: 0 0 375px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.services-video video {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  object-fit: cover;
+  pointer-events: none;
+  box-shadow: var(--shadow);
+}
+
+/* =========================
+   Text Content
+========================= */
+
+.services-content {
+  flex: 1;
+}
+
+.services-content p {
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  margin-bottom: 16px;
+}
+
+/* =========================
+   Divider
+========================= */
+
+.services-page hr {
+  height: 1px;
+  background-color: var(--accent-soft);
+  border: none;
+  margin: 60px 0;
+}
+
+/* =========================
+   Pricing Section
+========================= */
+
+.pricing-section {
+  margin-top: 40px;
+}
+
+.pricing-section h2 {
+  font-size: 28px;
+  margin-bottom: 32px;
+  text-align: center;
+  color: var(--text-primary);
+}
+
+/* =========================
+   Pricing Grid
+========================= */
+
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 30px;
+}
+
+/* =========================
+   Pricing Card
+========================= */
+
+.pricing-card {
+  background-color: var(--card-bg);
+  border-radius: 16px;
+  overflow: hidden;
+  text-align: center;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  box-shadow: var(--shadow);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.pricing-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.3);
+}
+
+/* Card Image */
+.pricing-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+/* Card Content Layout */
+.card-content-row {
+  display: flex;
+  gap: 20px;
+  padding: 18px;
+}
+
+.card-content,
+.card-content-jett {
+  flex: 1;
+}
+
+/* Titles & Text */
+.pricing-card h3 {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: var(--text-primary);
+}
+
+.pricing-card p {
+  font-size: 15px;
+  color: var(--text-secondary);
+  margin: 4px 0;
+}
+
+.pricing-card .price {
+  margin-top: 12px;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+/* Button spacing */
+.pricing-card button {
+  margin: 20px auto 24px;
+}
+
+/* =========================
+   Buttons Group
+========================= */
+
+.button-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+  margin-top: 30px;
+}
+
+/* =========================
+   Responsive
+========================= */
+
+@media (max-width: 1024px) {
+  .services-container {
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+  }
+
+  .services-video {
+    justify-content: center;
+  }
+
+  .card-content-row {
+    flex-direction: column;
+    gap: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .services-page h1 {
+    font-size: 28px;
+  }
+
+  .services-content p {
+    font-size: 16px;
+  }
+
+  .pricing-card img {
+    height: 150px;
+  }
+}
