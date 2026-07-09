@@ -31,7 +31,7 @@ const startServer = async () => {
         await createAdminIfMissing();
 
         app.listen(PORT, () => {
-            console.log(`Server running at http://localhost:${PORT}`);
+            console.log(`Server running on port ${PORT}`);
         });
 
     } catch (error) {

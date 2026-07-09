@@ -4,9 +4,11 @@ import buy from "../../Components/Assets/buy_icon.png";
 import "./CSS/CartItems.css";
 import { useCartStore } from "../../store/cart";
 import { useAuthStore } from "../../store/auth";
+import { useColorMode } from "@chakra-ui/react";
 import { Link } from "react-router-dom";
 
 const CartItems = () => {
+  const { colorMode } = useColorMode();
   const { items, fetchCart, updateQuantity, removeItem, loading, clear } = useCartStore();
   const { user } = useAuthStore();
 
@@ -43,7 +45,11 @@ const CartItems = () => {
   }
 
   return (
-    <div className="cartitems">
+    <div
+      className="cartitems"
+      style={{
+        color: colorMode === "light" ? "black" : "white",
+      }}>
       <div className="cartitems-format-main">
         <p>Product</p>
         <p>Title</p>
@@ -58,14 +64,16 @@ const CartItems = () => {
         <div key={item.productId}>
           <div className="cartitems-format cartitems-format-main">
             <img src={item.image} alt={item.name} className="carticon-product-icon" />
-            <p>{item.name}</p>
-            <p>Rs. {item.price}</p>
-            <div>
+            <p style={{ color: colorMode === "light" ? "black" : "white" }}>
+              {item.name}
+            </p>
+            <p style={{ color: colorMode === "light" ? "black" : "white" }}>Rs. {item.price}</p>
+            <div style={{ color: colorMode === "light" ? "black" : "white" }}>
               <button onClick={() => handleQtyChange(item.productId, -1)} disabled={loading}>-</button>
               <span className="cartitems-quantity">{item.quantity}</span>
               <button onClick={() => handleQtyChange(item.productId, 1)} disabled={loading}>+</button>
             </div>
-            <p>Rs. {(item.price || 0) * item.quantity}</p>
+            <p style={{ color: colorMode === "light" ? "black" : "white" }}>Rs. {(item.price || 0) * item.quantity}</p>
             <div className="icon-group">
             <img
               src={remove_icon}
